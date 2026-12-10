@@ -3,9 +3,9 @@
 }
 
 .app-shell {
-  width: min(1240px, calc(100% - 64px));
+  width: min(1320px, calc(100% - 72px));
   margin: 0 auto;
-  padding: 32px 0 42px;
+  padding: 38px 0 52px;
 }
 
 .app-main {
@@ -13,23 +13,23 @@
 }
 
 .page-title {
-  margin: 0 0 24px;
-  color: #1d2f23;
-  font-size: clamp(36px, 4vw, 52px);
+  margin: 0 0 20px;
+  color: #173c29;
+  font-size: clamp(40px, 4.5vw, 58px);
   font-weight: 820;
-  letter-spacing: -0.065em;
-  line-height: 1;
+  letter-spacing: -0.07em;
+  line-height: 1.02;
 }
 
 .page-title span {
-  color: #2a7d4d;
+  color: #328653;
   font-weight: 600;
 }
 
 .data-sync-status {
-  margin: -13px 0 20px;
-  color: #77827a;
-  font-size: 11px;
+  margin: -8px 0 24px;
+  color: #7c8980;
+  font-size: 12px;
 }
 
 .data-sync-warning {
@@ -38,9 +38,9 @@
 
 .competition-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.88fr);
   align-items: stretch;
-  gap: 22px;
+  gap: 24px;
 }
 
 .standings-section {
@@ -50,40 +50,48 @@
 
 .stat-card {
   display: flex;
-  min-height: 82px;
+  min-height: 92px;
   align-items: center;
-  gap: 12px;
-  padding: 15px 17px;
-  border: 1px solid #e8ece8;
-  border-radius: 12px;
+  gap: 14px;
+  padding: 17px 19px;
+  border: 1px solid #e3ebe5;
+  border-radius: 15px;
   background: #fff;
+  box-shadow: 0 5px 16px rgb(34 66 44 / 4%);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.stat-card:hover {
+  border-color: #cbdcce;
+  box-shadow: 0 9px 22px rgb(34 66 44 / 8%);
+  transform: translateY(-2px);
 }
 
 .stat-icon {
   display: inline-flex;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  font-size: 21px;
+  border-radius: 13px;
+  font-size: 22px;
   font-weight: 700;
 }
 
 .stat-icon-green {
-  background: #eaf5ed;
-  color: #338254;
+  background: #e7f3ea;
+  color: #267848;
 }
 
 .stat-icon-blue {
-  background: #edf3fa;
-  color: #497cac;
+  background: #eaf1f8;
+  color: #47749e;
 }
 
 .stat-icon-orange {
-  background: #faf2e5;
-  color: #bd8732;
+  background: #fbf1df;
+  color: #b57b23;
 }
 
 .stat-card > div {
@@ -152,10 +160,10 @@
 
 .section-heading h2 {
   margin: 0;
-  color: #1e2d23;
-  font-size: 27px;
+  color: #193a28;
+  font-size: 29px;
   font-weight: 760;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.05em;
 }
 
 .section-heading p {
@@ -166,13 +174,13 @@
 
 .search-box {
   display: flex;
-  width: 205px;
-  height: 38px;
+  width: 230px;
+  height: 42px;
   align-items: center;
   gap: 8px;
-  padding: 0 11px;
-  border: 1px solid #e5eae5;
-  border-radius: 8px;
+  padding: 0 13px;
+  border: 1px solid #e1e9e3;
+  border-radius: 10px;
   background: #fff;
   color: #929b94;
   transition: border-color 140ms ease, box-shadow 140ms ease;
@@ -218,14 +226,14 @@
 }
 
 .filter-tab {
-  padding: 7px 11px;
+  padding: 8px 13px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
   color: #77827a;
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   transition: background 140ms ease, color 140ms ease;
 }
@@ -237,8 +245,8 @@
 
 .filter-tab-active,
 .filter-tab-active:hover {
-  background: #eaf4ed;
-  color: #217341;
+  background: #e5f2e9;
+  color: #1d7040;
   font-weight: 750;
 }
 
@@ -293,14 +301,14 @@
 
 .legend {
   display: flex;
-  min-height: 58px;
+  min-height: 62px;
   align-items: center;
-  gap: 20px;
-  margin: 13px 0 37px;
-  padding: 12px 15px;
-  border: 1px solid #e9eee9;
-  border-radius: 10px;
-  background: #fbfcfb;
+  gap: 22px;
+  margin: 16px 0 40px;
+  padding: 14px 17px;
+  border: 1px solid #e5ebe6;
+  border-radius: 12px;
+  background: #fff;
 }
 
 .legend-title {
@@ -371,7 +379,8 @@
 
 @media (max-width: 760px) {
   .app-shell {
-    width: min(100% - 32px, 600px);
+    width: min(100% - 36px, 640px);
+    padding-top: 28px;
   }
 
   .site-header {
@@ -436,7 +445,7 @@
   }
 
   .section-heading h2 {
-    font-size: 24px;
+    font-size: 26px;
   }
 
   .search-box {
@@ -452,8 +461,8 @@
   }
 
   .filter-tab {
-    padding: 7px 8px;
-    font-size: 10px;
+    padding: 8px 10px;
+    font-size: 11px;
   }
 
   .table-caption {
@@ -496,7 +505,11 @@
 
 @media (max-width: 390px) {
   .app-shell {
-    width: calc(100% - 24px);
+    width: calc(100% - 28px);
+  }
+
+  .page-title {
+    font-size: 38px;
   }
 
   .hero {
