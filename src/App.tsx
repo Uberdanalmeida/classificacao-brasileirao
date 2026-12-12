@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FixturesSection } from './components/FixturesSection'
 import { StandingsTable } from './components/StandingsTable'
 import { teams } from './data/teams'
@@ -11,12 +11,25 @@ interface CompetitionData {
   teams: Team[]
   standings: StandingTeam[]
   fixtures: Fixture[]
-  updatedAt: string
   stale: boolean
   warning: string | null
 }
 
 const defaultTeamColors: [string, string] = ['#536157', '#ffffff']
+const teamDisplayNames: Record<string, string> = {
+  flamengo: 'Flamengo',
+  'atletico-mg': 'Atlético-MG',
+  'athletico-pr': 'Athletico-PR',
+  bragantino: 'Bragantino',
+  vasco: 'Vasco',
+  remo: 'Remo',
+}
+
+function cleanTeamName(name: string) {
+  return name
+    .replace(/\s+(?:Futebol\s+Clube|FC|Esporte\s+Clube|EC|Clube\s+de\s+Regatas|CR)$/i, '')
+    .trim()
+}
 
 function addTeamColors<T extends Team>(team: T): T & { colors: [string, string] } {
   const knownTeam = teams.find((item) =>
@@ -24,15 +37,36 @@ function addTeamColors<T extends Team>(team: T): T & { colors: [string, string] 
     item.shortName === team.shortName ||
     item.name === team.name,
   )
+  const normalizedNames = `${team.name} ${team.shortName}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+  const displayName = normalizedNames.includes('flamengo')
+    ? 'Flamengo'
+    : normalizedNames.includes('atletico mineiro') || normalizedNames.includes('atletico-mg')
+      ? 'Atlético-MG'
+      : normalizedNames.includes('athletico paranaense') || normalizedNames.includes('athletico-pr')
+        ? 'Athletico-PR'
+        : normalizedNames.includes('vasco')
+          ? 'Vasco'
+          : normalizedNames.includes('remo')
+            ? 'Remo'
+            : knownTeam
+            ? teamDisplayNames[knownTeam.id] ?? knownTeam.shortName
+          : cleanTeamName(team.shortName || team.name)
 
-  return { ...team, colors: knownTeam?.colors ?? defaultTeamColors }
+  return {
+    ...team,
+    name: displayName,
+    shortName: displayName,
+    colors: knownTeam?.colors ?? defaultTeamColors,
+  }
 }
 
 function App() {
   const [liveTeams, setLiveTeams] = useState<Team[]>(teams)
   const [standings, setStandings] = useState<StandingTeam[]>(() => getStandings(teams))
   const [fixtures, setFixtures] = useState<Fixture[]>(fallbackFixtures)
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null)
   const [syncError, setSyncError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -53,7 +87,6 @@ function App() {
         setLiveTeams(data.teams.map(addTeamColors))
         setStandings(data.standings.map(addTeamColors))
         setFixtures(data.fixtures)
-        setUpdatedAt(data.updatedAt)
         setSyncError(data.warning)
       } catch (error) {
         if (!active) return
@@ -70,27 +103,15 @@ function App() {
     }
   }, [])
 
-  const updateLabel = useMemo(() => {
-    if (!updatedAt) return null
-
-    return new Intl.DateTimeFormat('pt-BR', {
-      dateStyle: 'short',
-      timeStyle: 'short',
-      timeZone: 'America/Sao_Paulo',
-    }).format(new Date(updatedAt))
-  }, [updatedAt])
-
   return (
     <div className="app-shell">
       <main id="inicio" className="app-main">
         <h1 className="page-title">Brasileirão <span>Série A</span></h1>
-        <p className={`data-sync-status${syncError ? ' data-sync-warning' : ''}`} role="status">
-          {syncError
-            ? `Atualização indisponível: ${syncError}`
-            : updateLabel
-              ? `Dados atualizados em ${updateLabel} (horário de Brasília).`
-              : 'Conectando à fonte de dados do campeonato…'}
-        </p>
+        {syncError && (
+          <p className="data-sync-status data-sync-warning" role="status">
+            Atualização indisponível: {syncError}
+          </p>
+        )}
         <div className="competition-layout">
           <section className="standings-section" id="classificacao">
             <StandingsTable standings={standings} />
